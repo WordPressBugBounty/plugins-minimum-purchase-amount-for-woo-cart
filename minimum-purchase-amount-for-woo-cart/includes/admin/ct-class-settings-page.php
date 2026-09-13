@@ -4,15 +4,14 @@
 if ( ! class_exists('CtMPAC_Settings_Page') ) {
 	class CtMPAC_Settings_Page {
 		public function __construct() {
-			add_action( 'admin_init', array($this, 'registerAdminSettings') );
-			add_action( 'admin_menu', array($this, 'addSettingsMenu') );
-			add_action( 'admin_enqueue_scripts', array($this, 'adminCustomFont') );
-			add_action( 'wp_ajax_save_role_based_settings', array($this, 'saveRoleBasedLimits') );
+			add_action( 'admin_init', array( $this, 'registerAdminSettings' ) );
+			add_action( 'admin_menu', array( $this, 'addSettingsMenu' ) );
+			add_action( 'admin_enqueue_scripts', array( $this, 'adminCustomFont' ) );
+			add_action( 'wp_ajax_save_role_based_settings', array( $this, 'saveRoleBasedLimits' ) );
 			//Upgrade Options
 			if (!defined('WC_MIN_MAX_QUANTITIES')) {
-				add_action('woocommerce_product_options_general_product_data', array($this, 'showMinMaxUpgradeOptions'));
+				add_action('woocommerce_product_options_general_product_data', array( $this, 'showMinMaxUpgradeOptions' ));
 			}
-
 		}
 
 		public function adminCustomFont() {
@@ -21,7 +20,7 @@ if ( ! class_exists('CtMPAC_Settings_Page') ) {
 		} 
 
 		public function addSettingsMenu() {
-			$mainMenuTitle	   = esc_html__('Cart Settings', 'ct-minimum-purchase-amount-for-woo-cart');
+			$mainMenuTitle     = esc_html__('Cart Settings', 'ct-minimum-purchase-amount-for-woo-cart');
 			$settingsPageTitle = esc_html__('Cart Settings', 'ct-minimum-purchase-amount-for-woo-cart');
 			$settingsMenuName  = esc_html__('Settings', 'ct-minimum-purchase-amount-for-woo-cart');
 			/**
@@ -41,13 +40,12 @@ if ( ! class_exists('CtMPAC_Settings_Page') ) {
 				wp_enqueue_script( 'ct_mpac_welcome_modal_script', CT_MPAC_DIR_URL . '/assets/js/ct-admin-welcome-modal.js', array( 'jquery' ), CT_MPAC_VERSION, true );
 				include_once CT_MPAC_DIR_PATH . '/templates/ct-admin-welcome-modal.php';
 			}
-
 		}
 
 		public function settingsPageContent() {
 			settings_errors();
 			$tab        = isset($_GET['tab'])?sanitize_text_field($_GET['tab']):'general_settings';
-			$active_tab = array('general_settings'=>'', 'role_based_limits'=>'', 'cttalks_extras'=>'');
+			$active_tab = array( 'general_settings'=>'', 'role_based_limits'=>'', 'cttalks_extras'=>'' );
 			switch ($tab) {
 				case 'role_based_limits':
 					$active_tab['role_based_limits'] = 'nav-tab-active';
@@ -66,10 +64,10 @@ if ( ! class_exists('CtMPAC_Settings_Page') ) {
 					$this->settingsPageTabs($active_tab);
 					$this->getGeneralSettingsTabData();
 					break;
-			}			
+			}           
 		}
 
-		private function settingsPageTabs( $active_tab) {
+		private function settingsPageTabs( $active_tab ) {
 			$adminSettingPage = admin_url( 'admin.php?page=ct_mpac_settings');
 			?>
 			<div class="nav-tab-wrapper woo-nav-tab-wrapper">
@@ -90,40 +88,40 @@ if ( ! class_exists('CtMPAC_Settings_Page') ) {
 		public function registerAdminSettings() {
 			add_settings_section('ct_mpac_general_settings_section',
 								esc_html__('Minimum Order Amount Settings', 'ct-minimum-purchase-amount-for-woo-cart'), 
-								array($this, 'generalSettingsDescription'),
+								array( $this, 'generalSettingsDescription' ),
 								'ct_mpac_general_settings'    
 							);
 			add_settings_section('ct_mpac_free_shipping_settings_section',
 								esc_html__('Free Shipping Settings', 'ct-minimum-purchase-amount-for-woo-cart'), 
-								array($this, 'freeShippinglSettingsDescription'),
+								array( $this, 'freeShippinglSettingsDescription' ),
 								'ct_mpac_general_settings'    
 							);
 			
-			add_settings_field('ct_mpac_minimum_purchase_value_for_all', esc_html__('Minimum Cart Amount To Make a Purchase', 'ct-minimum-purchase-amount-for-woo-cart'), array($this, 'showMinimumPurchaseValueForAllSetting'), 'ct_mpac_general_settings', 'ct_mpac_general_settings_section');
-			add_settings_field('ct_mpac_cart_limit_message', esc_html__('Message to be displayed on the cart page', 'ct-minimum-purchase-amount-for-woo-cart'), array($this, 'showCartMessageSetting'), 'ct_mpac_general_settings', 'ct_mpac_general_settings_section');
-			add_settings_field('ct_mpac_cart_disable_checkout', esc_html__('Disable Checkout Link', 'ct-minimum-purchase-amount-for-woo-cart'), array($this, 'showDisableCheckoutSetting'), 'ct_mpac_general_settings', 'ct_mpac_general_settings_section');
-			add_settings_field('ct_mpac_include_discount_coupons_in_total', esc_html__('Include discounts in the cart total', 'ct-minimum-purchase-amount-for-woo-cart'), array($this, 'showIncludeDiscountTotalSetting'), 'ct_mpac_general_settings', 'ct_mpac_general_settings_section');
-			add_settings_field('ct_mpac_exclude_shipping_from_cart_total', esc_html__('Exclude shipping charges from the cart total', 'ct-minimum-purchase-amount-for-woo-cart'), array($this, 'showExcludeShippingSetting'), 'ct_mpac_general_settings', 'ct_mpac_general_settings_section');
+			add_settings_field('ct_mpac_minimum_purchase_value_for_all', esc_html__('Minimum Cart Amount To Make a Purchase', 'ct-minimum-purchase-amount-for-woo-cart'), array( $this, 'showMinimumPurchaseValueForAllSetting' ), 'ct_mpac_general_settings', 'ct_mpac_general_settings_section');
+			add_settings_field('ct_mpac_cart_limit_message', esc_html__('Message to be displayed on the cart page', 'ct-minimum-purchase-amount-for-woo-cart'), array( $this, 'showCartMessageSetting' ), 'ct_mpac_general_settings', 'ct_mpac_general_settings_section');
+			add_settings_field('ct_mpac_cart_disable_checkout', esc_html__('Disable Checkout Link', 'ct-minimum-purchase-amount-for-woo-cart'), array( $this, 'showDisableCheckoutSetting' ), 'ct_mpac_general_settings', 'ct_mpac_general_settings_section');
+			add_settings_field('ct_mpac_include_discount_coupons_in_total', esc_html__('Include discounts in the cart total', 'ct-minimum-purchase-amount-for-woo-cart'), array( $this, 'showIncludeDiscountTotalSetting' ), 'ct_mpac_general_settings', 'ct_mpac_general_settings_section');
+			add_settings_field('ct_mpac_exclude_shipping_from_cart_total', esc_html__('Exclude shipping charges from the cart total', 'ct-minimum-purchase-amount-for-woo-cart'), array( $this, 'showExcludeShippingSetting' ), 'ct_mpac_general_settings', 'ct_mpac_general_settings_section');
 			
-			add_settings_field('ct_mpac_minimum_cart_total_for_free_shipping', esc_html__('Minimum Cart Amount For Free Shipping', 'ct-minimum-purchase-amount-for-woo-cart'), array($this, 'showMinimumValueForFreeShipping'), 'ct_mpac_general_settings', 'ct_mpac_free_shipping_settings_section');//Free Shipping
+			add_settings_field('ct_mpac_minimum_cart_total_for_free_shipping', esc_html__('Minimum Cart Amount For Free Shipping', 'ct-minimum-purchase-amount-for-woo-cart'), array( $this, 'showMinimumValueForFreeShipping' ), 'ct_mpac_general_settings', 'ct_mpac_free_shipping_settings_section');//Free Shipping
 			
 			//Minimum purchase value setting
-			$args = array('type' => 'number', 'sanitize_callback' => array ($this, 'validateMinimumCartValue'), 'default' => 0);
+			$args = array( 'type' => 'number', 'sanitize_callback' => array( $this, 'validateMinimumCartValue' ), 'default' => 0 );
 			register_setting('ct_mpac_general_settings', 'ct_mpac_minimum_purchase_value_for_all', $args);
 
-			$args = array('type' => 'text', 'sanitize_callback' => 'sanitize_textarea_field', 'default' => '');
+			$args = array( 'type' => 'text', 'sanitize_callback' => 'sanitize_textarea_field', 'default' => '' );
 			register_setting('ct_mpac_general_settings', 'ct_mpac_cart_limit_message', $args);
 
-			$args = array('type' => 'checkbox', 'sanitize_callback' => array ($this, 'validateCheckoutCheckboxValue'), 'default' => false);
+			$args = array( 'type' => 'checkbox', 'sanitize_callback' => array( $this, 'validateCheckoutCheckboxValue' ), 'default' => false );
 			register_setting('ct_mpac_general_settings', 'ct_mpac_cart_disable_checkout', $args);
 
-			$args = array('type' => 'checkbox', 'sanitize_callback' => array ($this, 'validateCheckoutCheckboxValue'), 'default' => false);
+			$args = array( 'type' => 'checkbox', 'sanitize_callback' => array( $this, 'validateCheckoutCheckboxValue' ), 'default' => false );
 			register_setting('ct_mpac_general_settings', 'ct_mpac_include_discount_coupons_in_total', $args);
 
-			$args = array('type' => 'checkbox', 'sanitize_callback' => array ($this, 'validateCheckoutCheckboxValue'), 'default' => false);
+			$args = array( 'type' => 'checkbox', 'sanitize_callback' => array( $this, 'validateCheckoutCheckboxValue' ), 'default' => false );
 			register_setting('ct_mpac_general_settings', 'ct_mpac_exclude_shipping_from_cart_total', $args);
 
-			$args = array('type' => 'number', 'sanitize_callback' => array ($this, 'validateMinimumCartValue'), 'default' => 0);
+			$args = array( 'type' => 'number', 'sanitize_callback' => array( $this, 'validateMinimumCartValue' ), 'default' => 0 );
 			register_setting('ct_mpac_general_settings', 'ct_mpac_minimum_cart_total_for_free_shipping', $args);
 		}
 
@@ -137,11 +135,11 @@ if ( ! class_exists('CtMPAC_Settings_Page') ) {
 				<br><?php esc_html_e($description); ?>
 			</p>
 			<?php
-		}	
+		}   
 
 		public function showMinimumValueForFreeShipping() {
 			$minimumValueFreeShippingValue = get_option('ct_mpac_minimum_cart_total_for_free_shipping', false);
-			$description          		   = esc_html__('If the total value of the clients cart is more than the value specified, The option for free shipping will be enabled.', 'ct-minimum-purchase-amount-for-woo-cart');
+			$description                   = esc_html__('If the total value of the clients cart is more than the value specified, The option for free shipping will be enabled.', 'ct-minimum-purchase-amount-for-woo-cart');
 			?>
 			<input type="number" name="ct_mpac_minimum_cart_total_for_free_shipping" id="ct_mpac_minimum_cart_total_for_free_shipping" aria-describedby="desc-wdmws-custom-product-expiration" step="any" min="0" value="<?php echo esc_attr($minimumValueFreeShippingValue); ?>">
 			<a href="#ct_mpac_minimum_cart_total_for_free_shipping"><span class="description" onClick="{jQuery('#ct_mpac_minimum_cart_total_for_free_shipping').val('')}"><?php esc_html_e('Clear', 'ct-minimum-purchase-amount-for-woo-cart'); ?></span></a>
@@ -273,7 +271,7 @@ if ( ! class_exists('CtMPAC_Settings_Page') ) {
 
 		public function getRoleBasedCartLimitsTabData() {
 			$this->includeDataTables();
-			$roles 			  = wp_roles()->roles;
+			$roles            = wp_roles()->roles;
 			$rolesLimitsPairs = get_option('ct-mpac-role-specific-cart-limits', array());
 			?>
 			<h2><?php esc_html_e('Role Based Minimum Order Amount Settings', 'ct-minimum-purchase-amount-for-woo-cart'); ?></h2>
@@ -292,10 +290,10 @@ if ( ! class_exists('CtMPAC_Settings_Page') ) {
 				<?php
 				foreach ($roles as $role_slug => $role) {
 					$minimumOrderAmount = '';
-					$status				= false;
+					$status             = false;
 					if (!empty($rolesLimitsPairs) && isset($rolesLimitsPairs[$role_slug])) {
 						$minimumOrderAmount = $rolesLimitsPairs[$role_slug]['minimum_order_amount'];
-						$status				= $rolesLimitsPairs[$role_slug]['status'];
+						$status             = $rolesLimitsPairs[$role_slug]['status'];
 					}
 					?>
 						<tr class="role-limit-row" name="<?php echo esc_attr($role_slug); ?>">
@@ -325,13 +323,13 @@ if ( ! class_exists('CtMPAC_Settings_Page') ) {
 		private function includeDataTables() {
 			wp_enqueue_style('cttalks-datatables-style', CT_MPAC_DIR_URL . 'assets/lib/DataTables/datatables.min.css', false, CT_MPAC_VERSION);
 			wp_enqueue_style('cttalks-role-table-style', CT_MPAC_DIR_URL . 'assets/css/admin-role-settings-page.css', false, CT_MPAC_VERSION);
-			wp_enqueue_script('cttalks-datatables-script', CT_MPAC_DIR_URL . 'assets/lib/DataTables/datatables.min.js', array('jquery'), CT_MPAC_VERSION, true);
-			wp_enqueue_script('cttalks-role-table-script', CT_MPAC_DIR_URL . 'assets/js/admin-role-settings-page.js', array('jquery'), CT_MPAC_VERSION, true);
+			wp_enqueue_script('cttalks-datatables-script', CT_MPAC_DIR_URL . 'assets/lib/DataTables/datatables.min.js', array( 'jquery' ), CT_MPAC_VERSION, true);
+			wp_enqueue_script('cttalks-role-table-script', CT_MPAC_DIR_URL . 'assets/js/admin-role-settings-page.js', array( 'jquery' ), CT_MPAC_VERSION, true);
 
 			$jsLocalizationData = array(
 										'ajax_url' => admin_url('admin-ajax.php'),
 										'success_message'=>esc_html__('Successfully saved the rules', 'ct-minimum-purchase-amount-for-woo-cart'),
-										'failure_message'=>esc_html__('Some error occured, please try again', 'ct-minimum-purchase-amount-for-woo-cart')
+										'failure_message'=>esc_html__('Some error occured, please try again', 'ct-minimum-purchase-amount-for-woo-cart'),
 									); 
 			wp_localize_script( 'cttalks-role-table-script', 'ct_mpac_role_table', $jsLocalizationData);
 		}
@@ -340,7 +338,7 @@ if ( ! class_exists('CtMPAC_Settings_Page') ) {
 		public function saveRoleBasedLimits() {
 			$post = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
 			if (!wp_verify_nonce($post['nonce'], 'ct-mpac-nonce')) {
-				wp_send_json_error(array('status'=>'failed'));
+				wp_send_json_error(array( 'status'=>'failed' ));
 			}
 			$roleBasedLimits       = isset($post['roleBasedLimits'])?$post['roleBasedLimits']:array();
 			$roleBasedLimitsToSave = array(); 
@@ -352,7 +350,7 @@ if ( ! class_exists('CtMPAC_Settings_Page') ) {
 				}
 				update_option('ct-mpac-role-specific-cart-limits', $roleBasedLimitsToSave);
 			}
-			wp_send_json(array('status'=>'saved'));
+			wp_send_json(array( 'status'=>'saved' ));
 		}
 
 		public function showMinMaxUpgradeOptions() {
@@ -366,10 +364,10 @@ if ( ! class_exists('CtMPAC_Settings_Page') ) {
 						'custom_attributes' => array(
 							'step' => 'any',
 							'min' => '0',
-							'disabled'=>true
+							'disabled'=>true,
 						),
 						'desc_tip' => true,
-						'description'=> 'Enter a quantity to prevent the user buying this product if they have fewer than the allowed quantity in their cart'
+						'description'=> 'Enter a quantity to prevent the user buying this product if they have fewer than the allowed quantity in their cart',
 					)
 				);
 				woocommerce_wp_text_input(
@@ -381,10 +379,10 @@ if ( ! class_exists('CtMPAC_Settings_Page') ) {
 						'custom_attributes' => array(
 							'step' => 'any',
 							'min' => '0',
-							'disabled'=>true
+							'disabled'=>true,
 						),
 						'desc_tip' => true,
-						'description'=> 'Enter a quantity to prevent the user buying this product if they have more than the allowed quantity in their cart'
+						'description'=> 'Enter a quantity to prevent the user buying this product if they have more than the allowed quantity in their cart',
 					)
 				);
 				woocommerce_wp_text_input(
@@ -396,10 +394,10 @@ if ( ! class_exists('CtMPAC_Settings_Page') ) {
 						'custom_attributes' => array(
 							'step' => 'any',
 							'min' => '0',
-							'disabled'=>true
+							'disabled'=>true,
 						),
 						'desc_tip' => true,
-						'description'=> 'Enter a quantity to only allow this product to be purchased in groups of X'
+						'description'=> 'Enter a quantity to only allow this product to be purchased in groups of X',
 					)
 				);
 				echo '<a href="https://automattic.pxf.io/1rY3vD" target="_blank" class="overlay upgrade-to-min-max-quantities">

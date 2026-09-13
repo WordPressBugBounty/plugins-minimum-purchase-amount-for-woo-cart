@@ -3,12 +3,12 @@
 if ( ! class_exists('CtMPAC_Application') ) {
 	class CtMPAC_Application {
 		public function __construct() {
-			add_action( 'woocommerce_check_cart_items', array($this, 'ct_mpac_set_minimum_requirements'));
-			add_action( 'woocommerce_init', array($this, 'register_wc_shortcodes'));
-			add_action( 'ct_mpac_filter_min_cart_total', array($this, 'filter_minimum_order_amount_based_on_the_roles'), 11 , 2);
-			add_filter( 'ct_mpac_filter_current_cart_total' , array( $this , 'ct_mpac_get_conditional_cart_total_value' ), 12, 2);
+			add_action( 'woocommerce_check_cart_items', array( $this, 'ct_mpac_set_minimum_requirements' ));
+			add_action( 'woocommerce_init', array( $this, 'register_wc_shortcodes' ));
+			add_action( 'ct_mpac_filter_min_cart_total', array( $this, 'filter_minimum_order_amount_based_on_the_roles' ), 11 , 2);
+			add_filter( 'ct_mpac_filter_current_cart_total' , array( $this, 'ct_mpac_get_conditional_cart_total_value' ), 12, 2);
 			add_filter( 'woocommerce_package_rates', array( $this, 'ct_mpac_allow_free_shipping' ), 10, 2 );
-			add_filter( 'woocommerce_get_checkout_url', array($this, 'disable_checkout_link'), 99, 1);
+			add_filter( 'woocommerce_get_checkout_url', array( $this, 'disable_checkout_link' ), 99, 1);
 		}
 
 		public function disable_checkout_link( $checkoutLink ) {
@@ -50,7 +50,7 @@ if ( ! class_exists('CtMPAC_Application') ) {
 		}
 
 		public function get_current_cart_total_for_free_shipping() {
-			$cart	   = WC()->cart;
+			$cart      = WC()->cart;
 			$cartTotal = wc_prices_include_tax() ? $cart->get_cart_contents_total() + $cart->get_cart_contents_tax() : $cart->get_cart_contents_total();
 			/**
 			 * Filter the cart total , value which is considered while checking if it matches the minimum cart amount
@@ -61,11 +61,11 @@ if ( ! class_exists('CtMPAC_Application') ) {
 			return apply_filters('ct_mpac_filter_current_cart_total_for_free_shipping', $cartTotal, WC()->cart);
 		}
 
-		public function ct_mpac_set_minimum_requirements() {			
+		public function ct_mpac_set_minimum_requirements() {            
 			global $woocommerce;
 			$minimumCartTotal = $this->get_minimum_purchase_value();
 			$currentCartTotal = $this->get_current_cart_total();
-			$itemsInACart	  = $this->get_cart_item_count();
+			$itemsInACart     = $this->get_cart_item_count();
 			
 			if (!$itemsInACart) {
 				return ;
@@ -77,18 +77,18 @@ if ( ! class_exists('CtMPAC_Application') ) {
 			
 			$customCartMessage = self::getErrorNotice($minimumCartTotal, $currentCartTotal);
 			wp_enqueue_script('ct-mpac-cart');
-			wp_localize_script( 'ct-mpac-cart', 'ct_mpac_cart_obj', array('cartMessage'=> strip_tags($customCartMessage)) );
+			wp_localize_script( 'ct-mpac-cart', 'ct_mpac_cart_obj', array( 'cartMessage'=> strip_tags($customCartMessage) ) );
 			
 			if ( $currentCartTotal < $minimumCartTotal  ) {
-				wc_add_notice($customCartMessage, 'error', array('type'=>'minimum_cart_value'));
-			}			
+				wc_add_notice($customCartMessage, 'error', array( 'type'=>'minimum_cart_value' ));
+			}           
 		}
 
-		public static function getErrorNotice( $minimumCartTotal, $currentCartTotal) {
+		public static function getErrorNotice( $minimumCartTotal, $currentCartTotal ) {
 			if (!empty($minimumCartTotal) && 0<$minimumCartTotal) {
 				$remainingAmountToMakePurchase = '<span class="ct-mpac-remaining-amount">' . wc_price($minimumCartTotal - $currentCartTotal) . '</span>'; 
 				$minimumCartTotal              = '<span class="ct-mpac-minimum-amount">' . wc_price($minimumCartTotal) . '</span>';
-				$currentCartTotal			   = '<span class="ct-mpac-current-amount">' . wc_price($currentCartTotal) . '</span>';
+				$currentCartTotal              = '<span class="ct-mpac-current-amount">' . wc_price($currentCartTotal) . '</span>';
 				$customCartMessage             = get_option('ct_mpac_cart_limit_message', null);
 				//load default message
 				if (empty($customCartMessage) || null===$customCartMessage) {
@@ -107,7 +107,7 @@ if ( ! class_exists('CtMPAC_Application') ) {
 		}
 
 		public function register_wc_shortcodes() {
-			add_shortcode( 'ct_mpac_minimum_order_amount_message', array($this, 'ct_mpac_minimum_order_amount_shortcode'));
+			add_shortcode( 'ct_mpac_minimum_order_amount_message', array( $this, 'ct_mpac_minimum_order_amount_shortcode' ));
 			$this->register_styles_and_scripts();
 		}
 
@@ -137,11 +137,11 @@ if ( ! class_exists('CtMPAC_Application') ) {
 		}
 
 		public function register_styles_and_scripts() {
-			wp_register_style( 'ct-mpac-min-amount-notice', CT_MPAC_DIR_URL . '/assets/css/shortcode-notice.css', false, CT_MPAC_VERSION);
-			wp_register_script( 'ct-mpac-cart', CT_MPAC_DIR_URL . '/assets/js/ct-mpac-cart.js', array('jquery'), CT_MPAC_VERSION);
+			wp_register_style( 'ct-mpac-min-amount-notice', CT_MPAC_DIR_URL . 'assets/css/shortcode-notice.css', false, CT_MPAC_VERSION);
+			wp_register_script( 'ct-mpac-cart', CT_MPAC_DIR_URL . 'assets/js/ct-mpac-cart.js', array( 'jquery' ), CT_MPAC_VERSION);
 		}
 
-		public function filter_minimum_order_amount_based_on_the_roles( $minimumOrderAmount, $cart) {
+		public function filter_minimum_order_amount_based_on_the_roles( $minimumOrderAmount, $cart ) {
 			$roleBasedLimits = get_option( 'ct-mpac-role-specific-cart-limits', array());
 			$userRoles       = self::getCurrentUsersRoles();
 			$limits          = array();
@@ -175,7 +175,7 @@ if ( ! class_exists('CtMPAC_Application') ) {
 			return $userRoles;
 		}
 
-		public function ct_mpac_get_conditional_cart_total_value( $cartTotal, $cart) {
+		public function ct_mpac_get_conditional_cart_total_value( $cartTotal, $cart ) {
 			$shouldExcludeShipping  = get_option('ct_mpac_exclude_shipping_from_cart_total', false);
 			$shouldIncludeDiscounts = get_option('ct_mpac_include_discount_coupons_in_total', false);
 
@@ -228,16 +228,16 @@ if ( ! class_exists('CtMPAC_Application') ) {
 
 			if ( $freeShippingEligible ) {
 				if ( !empty( $currentCartTotal ) && !empty( $freeShippingLimit ) && $freeShippingLimit<=$currentCartTotal) {
-					$new_shipping_option					= array();
-					$freeShippingLabel 						= $this->getFreeShippingLabel($freeShippingLimit, $currentCartTotal, $freeShippingCost, $package);
+					$new_shipping_option                    = array();
+					$freeShippingLabel                      = $this->getFreeShippingLabel($freeShippingLimit, $currentCartTotal, $freeShippingCost, $package);
 					$new_shipping_option['free_shipping:1'] = new WC_Shipping_Rate('free_shipping:1', $freeShippingLabel, $freeShippingCost, array(), 'free_shipping');
-					$shipping_rates 						= array_merge($new_shipping_option, $shipping_rates);	
+					$shipping_rates                         = array_merge($new_shipping_option, $shipping_rates);   
 				}
 			}
 			return $shipping_rates;
 		}
 
-		public function getFreeShippingLabel( $freeShippingLimit, $currentCartTotal, $freeShippingCost, $package) {
+		public function getFreeShippingLabel( $freeShippingLimit, $currentCartTotal, $freeShippingCost, $package ) {
 			/* translators:  %s amount specified as minimum amount to allow free shipping*/
 			$freeShippingLabel = sprintf(__('Free shipping on orders above %s', 'ct-minimum-purchase-amount-for-woo-cart'), wc_price($freeShippingLimit));
 				

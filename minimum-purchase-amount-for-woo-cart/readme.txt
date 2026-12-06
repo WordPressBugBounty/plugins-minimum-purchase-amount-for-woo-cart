@@ -3,9 +3,9 @@ Contributors: cttalks
 Tags: woocommerce, woocommerce order, woocommerce minimum order, woocommerce cart limits, woocommerce minimum purchase amount, purchase limit, minimum cart purchase amount, role based minimum order, minimum order amount, free shipping, free shipping option
 Requires PHP: 7.4
 Requires at least: 4.4
-Tested up to: 7.1
-WC Tested up to: 11.1.0
-Stable tag: 2.3.26
+Tested up to: 7.2
+WC Tested up to: 11.3.1
+Stable tag: 2.3.27
 Donate link: paypal.me/cttalks
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -59,7 +59,7 @@ Automatic updates should work like a charm; as always though, ensure you backup 
 
 = Does this plugin work with newest WP version and also older versions? =
 
-Yes, this plugin works fine with WordPress 6.7, It is also compatible for older WordPress versions upto 4.4.
+Yes, this plugin works fine with WordPress 7.2, It is also compatible for older WordPress versions upto 4.4.
 
 = Up to which version of WooCommerce this plugin compatible with? =
 
@@ -78,6 +78,9 @@ If you get stuck, you can ask for help in the [WordPress Plugin Forum](https://w
 4. Showing Cart Message On a Shop Page.
 
 == Changelog ==
+= 2.3.27 - 2026-12-06 =
+* Compatibility tested with latest versions of WordPress (7.2 RC5) & WooCommerce.
+
 = 2.3.26 - 2026-09-13 =
 * Fix: Fixed the js path of the new cart page script.
 * Compatibility tested with latest versions of WordPress & WooCommerce.
